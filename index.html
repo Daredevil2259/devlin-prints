@@ -20,6 +20,7 @@
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
+        <a href="#shop">Shop</a>
         <a href="#process">Process</a>
         <a class="nav-cta" href="#quote">Get a quote <b>↗</b></a>
       </div>
@@ -97,6 +98,35 @@
       </div>
     </section>
 
+    <section class="shop section" id="shop">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> Shop</p><h2>Order something<br><em>made to fit.</em></h2></div>
+          <p>Choose an available item, then pay by Interac e-Transfer. Custom work is still available through the quote form.</p>
+        </div>
+        <div class="catalog-grid" aria-live="polite"></div>
+        <section class="checkout" aria-labelledby="checkout-title" hidden>
+          <div class="checkout-instructions">
+            <p class="eyebrow"><span></span> Payment method</p>
+            <h3 id="checkout-title">Interac e-Transfer only</h3>
+            <p>Send your order total to <strong class="payment-email"></strong>. Include your order number in the transfer message. Contact: <strong class="store-phone"></strong>.</p>
+          </div>
+          <div class="checkout-cart">
+            <h3>Your order</h3>
+            <ul class="cart-items"></ul>
+            <p class="cart-total"></p>
+            <form class="checkout-form">
+              <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+              <div class="turnstile-widget"></div>
+              <button class="button button-dark" type="submit" disabled>Place order <b>↗</b></button>
+            </form>
+          </div>
+          <p class="checkout-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+
     <section class="process section" id="process">
       <div class="container">
         <div class="process-heading"><p class="eyebrow"><span></span> How it works</p><h2>From file to finish<br>in <em>three steps.</em></h2></div>
@@ -115,6 +145,7 @@
           <label><span>Name</span><input type="text" name="name" placeholder="Your name" required></label>
           <label><span>Email</span><input type="email" name="email" placeholder="you@company.com" required></label>
           <label class="full"><span>Tell us about it</span><textarea name="project" placeholder="What do you want to make?" rows="3" required></textarea></label>
+          <p class="form-feedback full" role="status" aria-live="polite"></p>
           <button class="button button-dark" type="submit">Request a quote <b>↗</b></button>
         </form>
         <aside class="summary-agent" aria-live="polite" hidden>
@@ -132,8 +163,11 @@
   <footer><div class="container footer-inner">
     <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>Devlin Prints</span></a>
     <p>Precision 3D printing & design</p>
-    <div><a href="https://devlinprints.com">devlinprints.com</a><span>© 2026 Devlin Prints</span></div>
+    <div><a href="https://devlinprints.com">devlinprints.com</a><a href="/admin.html">Owner sign in</a><span>© 2026 Devlin Prints</span></div>
   </div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="storefront.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

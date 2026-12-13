@@ -27,6 +27,29 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Create public site configuration
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          ETRANSFER_EMAIL: ${{ vars.ETRANSFER_EMAIL }}
+          STORE_CONTACT_PHONE: ${{ vars.STORE_CONTACT_PHONE }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: |
+          node --input-type=module -e '
+            import { writeFileSync } from "node:fs";
+            const config = {
+              supabase: {
+                url: process.env.SUPABASE_URL || "",
+                anonKey: process.env.SUPABASE_ANON_KEY || ""
+              },
+              store: {
+                etransferEmail: process.env.ETRANSFER_EMAIL || "",
+                contactPhone: process.env.STORE_CONTACT_PHONE || "",
+                turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || ""
+              }
+            };
+            writeFileSync("supabase-config.js", `window.DEVLIN_SUPABASE = ${JSON.stringify(config.supabase)};\nwindow.DEVLIN_STORE = ${JSON.stringify(config.store)};\n`);
+          '
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
